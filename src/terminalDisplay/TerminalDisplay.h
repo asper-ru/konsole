@@ -640,7 +640,7 @@ private:
     QRect preeditRect() const;
 
     // shows a notification window in the middle of the widget indicating the terminal's
-    // current size in columns and lines
+    // current size in columns and lines and the font size
     void showResizeNotification();
 
     void calcGeometry();
@@ -732,6 +732,7 @@ private: // data members
 
     int _linesAtLastOsd = 1;
     int _columnsAtLastOsd = 1;
+    qreal _fontSizeAtLastOsd = -1;
 
     // Character line and character column as per a previous call to
     // getCharacterPosition() in mouseMoveEvent().

@@ -705,7 +705,8 @@ void TerminalDisplay::showResizeNotification()
 {
     _linesAtLastOsd = _lines;
     _columnsAtLastOsd = _columns;
-    showNotification(i18n("Size: %1 x %2", _columns, _lines));
+    _fontSizeAtLastOsd = font().pointSizeF();
+    showNotification(i18n("Size: %1 x %2, %3 pt", _columns, _lines, _fontSizeAtLastOsd));
 }
 
 void TerminalDisplay::showNotification(QString text)
@@ -734,7 +735,7 @@ void TerminalDisplay::showNotification(QString text)
 
 void TerminalDisplay::paintEvent(QPaintEvent *pe)
 {
-    if (_linesAtLastOsd != _lines || _columnsAtLastOsd != _columns) {
+    if (_linesAtLastOsd != _lines || _columnsAtLastOsd != _columns || !qFuzzyCompare(_fontSizeAtLastOsd, font().pointSizeF())) {
         showResizeNotification();
     }
 
