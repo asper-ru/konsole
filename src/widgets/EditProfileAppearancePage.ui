@@ -687,10 +687,10 @@
              <item>
               <widget class="QCheckBox" name="showTerminalSizeHintButton">
                <property name="toolTip">
-                <string>Show terminal size in columns and lines in the center of window after resizing</string>
+                <string>Show terminal dimensions (columns and lines) and font size in the center of the terminal when resizing or zooming</string>
                </property>
                <property name="text">
-                <string>Show hint for terminal size after resizing</string>
+                <string>Show terminal and font size hint after resizing or zooming</string>
                </property>
               </widget>
              </item>
